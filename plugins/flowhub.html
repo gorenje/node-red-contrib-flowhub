@@ -670,6 +670,38 @@ var initSidebarComparePullPush = () => {
             }
         }
 
+        (function(){
+    let updateFlowHubLinksInTheHelpPanel = () => {
+        let handleGroupOfThings = (ndsOrGrps) => {
+            if (ndsOrGrps.length == 1) {
+                RED.view.reveal(ndsOrGrps[0].id)
+            } else {
+                RED.view.select({ nodes: ndsOrGrps })
+            }
+            return false
+        }
+
+        $('.red-ui-help').find('a.ahl-link-node').click(d => {
+            d?.preventDefault()
+            return handleGroupOfThings($(d.currentTarget).data("ids").split(",").map(d => d.trim()).map(d => RED.nodes.node(d)))
+        }).prop('href', "#").css('color', '#e17979 !important')
+
+        $('.red-ui-help').find('a.ahl-node-only').click(d => {
+            d?.preventDefault()
+            return handleGroupOfThings($(d.currentTarget).data("ids").split(",").map(d => d.trim()).map(d => RED.nodes.node(d)))
+        }).prop('href', "#").css('color', '#e17979 !important')
+
+        $('.red-ui-help').find('a.ahl-group-only').click(d => {
+            d?.preventDefault()
+            return handleGroupOfThings($(d.currentTarget).data("ids").split(",").map(d => d.trim()).map(d => RED.nodes.group(d)))
+        }).prop('href', "#").css('color', '#e17979 !important')
+    }
+
+    RED.events.on('view:selection-changed', updateFlowHubLinksInTheHelpPanel);
+    RED.events.on("flows:change", (d) => { if (d) { setTimeout( updateFlowHubLinksInTheHelpPanel, 500) }});
+})();
+
+
         // drag&drop support from the listing of flows. 
 let customDropHandler = (event) => {
     if (!event?.originalEvent?.dataTransfer?.items) {
