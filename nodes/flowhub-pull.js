@@ -38,14 +38,16 @@ module.exports = function (RED) {
               }, undefined)
             }
           } catch (err) {
+            node.error(err, msg)
             node.status({ fill: "red", shape: "dot", text: "Catalogue Error" });
           }
         }).catch(err => {
-          console.error(err)
+          node.error(err, msg)
           node.status({ fill: "red", shape: "dot", text: "Catalogue Failed / Exception" });
           setTimeout(() => { node.status({}); }, 2500)
         })
       }).catch(err => { 
+        node.error(err, msg)
         node.status({ fill: "red", shape: "dot", text: "Catalogue Failed" });
         setTimeout(() => { node.status({}); }, 2500)
       });
@@ -85,7 +87,7 @@ module.exports = function (RED) {
                     shape: "dot", 
                     text: `access denied, for ${(token || "").substr(0,30)}` 
                   });
-                  return node.error(`access denied for token '${token}'`)
+                  return node.error(`access denied for token '${token}'`, msg)
                 }
 
                 node.status({}); // in case there was a status set (see above) from another message
@@ -104,12 +106,14 @@ module.exports = function (RED) {
                 ]);
 
               } catch (err) {
+                node.error(err, msg)
                 node.status({ fill: "red", shape: "dot", text: "Response Failed" });
                 setTimeout(() => { node.status({}); }, 2500)
                 return node.error(err)
               }
 
             }).catch(err => {
+              node.error(err, msg)
               node.status({ fill: "red", shape: "dot", text: "Failed" });
               setTimeout(() => { node.status({}); }, 2500)
               node.error(err)
