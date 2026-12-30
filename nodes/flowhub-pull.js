@@ -14,6 +14,8 @@ module.exports = function (RED) {
     }
 
     let obtainCatalogue = (msg,token) => {
+      let timeout = parseInt(msg.requestTimeout || "25000")
+
       import('got').then((module) => {
         module.got.get(`${hostForToken(token)}/v1/flows?cb=` + new Date().getTime(), {
           headers: {
@@ -23,8 +25,8 @@ module.exports = function (RED) {
             rejectUnauthorized: false
           },
           timeout: {
-            request: 25000,
-            response: 25000
+            request: timeout,
+            response: timeout
           }
         }).then(resp => {
           try {
@@ -58,6 +60,8 @@ module.exports = function (RED) {
         return obtainCatalogue(msg,token)
       }
 
+      let timeout = parseInt(msg.requestTimeout || "25000")
+
       if (cfg.flowid || msg.flowid) {
         import('got').then((module) => {
           module.got.get(
@@ -73,8 +77,8 @@ module.exports = function (RED) {
                 rejectUnauthorized: false
               },
               timeout: {
-                request: 25000,
-                response: 25000
+                request: timeout,
+                response: timeout
               }
           }).then(resp => {
 

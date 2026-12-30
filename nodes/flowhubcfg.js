@@ -38,7 +38,7 @@ function submitWithToken(access_token, cfgnode, msg) {
         module.got.post(`${hostForToken(access_token)}/v1/flows`, {
             headers: {
                 "FlowHub-API-Version": "brownbear",
-                "Authorization": "Bearer " + access_token,
+                "Authorization": "Bearer " + (new Buffer(access_token)).toString('base64'),
                 "x-fhb-token": access_token
             },
             json: {
